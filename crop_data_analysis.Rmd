@@ -29,19 +29,19 @@ The data set consists of numerical measurements of fertilizer application and th
 ## import data
 ```{r}
 library(readxl)
-data <- read_excel("C:/Users/raghu/Downloads/crop data.xlsx")
-head(data)
+df <- read_excel("C:/Users/raghu/OneDrive/Desktop/STUDIES/Guithub + Practical college/practicals/R programming/lab_1/crop data.xlsx")
+head(df)
 ```
 ## 3.1.1 - Dimension and structure of data
 ```{r}
-dim(data)
-str(data)
+dim(df)
+str(df)
 ```
 ## 3.1.2 - Plotting  scatter plot
 ```{r}
-x <- data$`Fertilizer Used (kg)`
-y <- data$`Crop Yield (kg)`
-plot(x,y,main='Fertilizer used VS Crop Yield',
+plot(df[["Fertilizer Used (kg)"]],df[["Crop Yield (kg)"]],
+     data = df,
+     main='Fertilizer used VS Crop Yield',
      xlab='Fertilizer used (kg)',
      ylab ='Crop yield(kg)',
      pch = 19)
@@ -53,13 +53,13 @@ The scatter plot shows a positive and approximately linear relationship between 
 ## 3.2 - Q2: Fit a simple linear regression model with one variable as the dependent variable and the other as the independent variable. Write down the estimated regression equation and interpret the intercept and slope terms. What do you infer from the sign of the regression coefficient?
 
 ```{r}
-x <- data$`Fertilizer Used (kg)`
-y <- data$`Crop Yield (kg)`
+x <- df$`Fertilizer Used (kg)`
+y <- df$`Crop Yield (kg)`
 plot(x,y,main='Fertilizer used VS Crop Yield',
      xlab='Fertilizer used (kg)',
      ylab ='Crop yield(kg)',
      pch = 19)
-model <- lm(y~x, data = data)
+model <- lm(y~x, data = df)
 model
 abline(model,lwd=2,col='pink')
 ```
